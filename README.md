@@ -1,10 +1,37 @@
-# Firebase Auth (Google) + Prisma en Nuxt
+# David Bravo · Portafolio y panel privado
 
-Este proyecto ya incluye integración base de Firebase para:
+El [portafolio de David Bravo](https://www.davalbra.cloud/) presenta servicios de programación independiente para negocios y emprendedores de Ecuador y Latinoamérica. Nuxt genera la portada, los servicios y los casos de trabajo en el servidor.
 
-- Auth con Google
-- Storage para subida de archivos
-- Sesión de Firebase registrada y validada en Prisma
+## Vista previa del portafolio
+
+Usa Node 22.12 o posterior de las ramas 22 a 24 y pnpm 10.33.0. Las páginas públicas se pueden revisar sin credenciales. El acceso a las herramientas privadas requiere Firebase y PostgreSQL.
+
+```bash
+pnpm install --frozen-lockfile
+pnpm run setup
+pnpm build
+NITRO_HOST=127.0.0.1 NITRO_PORT=3000 pnpm start
+```
+
+Abre [localhost](http://localhost:3000) y ejecuta las comprobaciones desde otra terminal. Si el puerto está ocupado, usa el mismo puerto libre en `NITRO_PORT` y `PORT`.
+
+```bash
+PORT=3000 pnpm run test:portfolio
+pnpm exec tsx scripts/test-public-metrics.ts
+pnpm typecheck
+pnpm lint
+```
+
+## Contenido y visibilidad en buscadores
+
+- Edita el perfil, el correo, las fichas de los servicios y los proyectos en `utils/portfolio.ts`. Revisa también la descripción visible en `pages/index.vue`. Las ilustraciones usan datos ficticios.
+- Al crear una ficha, añade su URL a `public/sitemap.xml` y enlázala desde la portada. La prueba local compara el mapa, los enlaces, los títulos, las URLs canónicas, las imágenes sociales y los datos estructurados que genera `composables/usePortfolioSeo.ts`.
+- Después de publicar, comprueba en Search Console que la URL canónica elegida sea la de `www.davalbra.cloud`. Envía [el sitemap](https://www.davalbra.cloud/sitemap.xml) e inspecciona al menos una página por sección. Compara periodos de 28 días y separa las búsquedas por nombre de las consultas sobre servicios. Revisa qué páginas atraen consultas de negocio y desde qué países.
+- Las instrucciones de rastreo y las cabeceras de indexación están separadas del control de acceso. Las métricas de Vercel siguen limitadas a la portada de producción y omiten las consultas y los fragmentos de la URL.
+
+## Panel privado con Firebase y Prisma
+
+En el pie de página, **Acceso privado** permite ingresar con Google. **Abrir panel** se muestra cuando la sesión está validada.
 
 ## 1. Variables de entorno
 
@@ -52,10 +79,10 @@ service firebase.storage {
 ## 4. Ejecutar el proyecto
 
 ```bash
-pnpm dev
+pnpm dev --host 127.0.0.1 --port 3000
 ```
 
-Abre `http://localhost:3000` y haz click en `davalbra` en el navbar para abrir el modal de acceso con Google.
+Abre [localhost](http://localhost:3000) y usa **Acceso privado** en el pie de página para iniciar sesión.
 
 ## 5. Prisma ORM integrado
 
