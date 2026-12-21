@@ -1,9 +1,41 @@
 import sharp from "sharp"
-import { projects } from "../utils/portfolio"
+import { profile, projects } from "../utils/portfolio"
 
-const logo = await sharp("public/davalbra.svg").resize(52).png().toBuffer()
+const logo = await sharp("public/davalbra.svg", { density: 360 })
+  .resize(52)
+  .png()
+  .toBuffer()
 const escapeXml = (text: string) =>
   text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;")
+
+const computer = await sharp("public/estudio.svg", { density: 250 })
+  .resize(535)
+  .png()
+  .toBuffer()
+const homeCard = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f9f8f3" />
+<g font-family="Lato,DejaVu Sans" fill="#1e1f1b">
+<text x="125" y="86" font-size="40" font-weight="900" letter-spacing="-2">${escapeXml(profile.alias)}</text>
+<text x="1130" y="80" font-size="25" font-weight="600" text-anchor="end">${escapeXml(profile.city)}, ${escapeXml(profile.country)}</text>
+<path d="M65 123 H1135" fill="none" stroke="#cecfc8" stroke-width="2" />
+<path d="M65 212 H110" fill="none" stroke="#fa5424" stroke-width="4" />
+<text x="128" y="220" font-size="22" font-weight="800" letter-spacing="2.1">${escapeXml(profile.role.toUpperCase())}</text>
+<text x="57" y="326" font-size="99" font-weight="900" letter-spacing="-5">${escapeXml(profile.name)}<tspan fill="#fa5424">.</tspan></text>
+<g font-size="34" fill="#40433b" font-weight="500" letter-spacing="-.8">
+<text x="65" y="399">Sistemas web, apps Android y</text>
+<text x="65" y="442">automatizaciones para tu negocio.</text>
+</g>
+<rect x="64" y="497" width="280" height="68" rx="34" fill="#1e1f1b"/>
+<text x="93" y="540" font-weight="700" fill="#f9f8f3" font-size="27">davalbra.cloud</text>
+<path d="M286 539l18-18 M286 521h18v18" fill="none" stroke="#ff7444" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>`
+await sharp(Buffer.from(homeCard))
+  .composite([
+    { input: logo, top: 47, left: 64 },
+    { input: computer, top: 154, left: 618 },
+  ])
+  .png({ compressionLevel: 9 })
+  .toFile("public/david-bravo.png")
 
 for (const { name, slug, accent, category, gallery } of projects) {
   const lines = name.split(" ")
