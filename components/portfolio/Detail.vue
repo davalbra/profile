@@ -14,7 +14,7 @@ defineProps<{
 </script>
 
 <template>
-  <article class="pf-wrap detail">
+  <article class="pf-wrap detail" :class="{ project: section === 'Proyectos' }">
     <nav class="crumbs" aria-label="Ruta de navegación">
       <NuxtLink to="/">Inicio</NuxtLink><ChevronRight :size="14" />
       <NuxtLink :to="section === 'Proyectos' ? '/#projects' : '/#servicios'">{{
@@ -26,8 +26,12 @@ defineProps<{
     <header>
       <p class="pf-kicker">{{ name }}</p>
       <h1>{{ title }}<span>.</span></h1>
-      <p class="lead">{{ intro }}</p>
+      <div>
+        <p class="lead">{{ intro }}</p>
+        <slot name="visit" />
+      </div>
     </header>
+    <slot name="gallery" />
     <div class="detail-body">
       <div class="steps">
         <slot />
@@ -94,6 +98,31 @@ header {
   letter-spacing: -0.028em;
   color: var(--muted);
 }
+.project .crumbs {
+  margin-bottom: 32px;
+}
+.project h1 {
+  margin: 16px 0;
+}
+@media (min-width: 860px) {
+  .project header {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 14px 6%;
+    max-width: none;
+  }
+  .project .pf-kicker {
+    grid-column: 1 / -1;
+  }
+  .project h1 {
+    font-size: clamp(43px, 4.55vw, 65px);
+    margin: 0;
+  }
+  .project .lead {
+    font-size: clamp(18px, 1.6vw, 22px);
+  }
+}
 .detail-body {
   display: grid;
   grid-template-columns: 1.65fr 1fr;
@@ -108,8 +137,7 @@ header {
   font-size: clamp(25px, 2.4vw, 34px);
   letter-spacing: -0.04em;
 }
-.steps section,
-.steps :deep(.role) {
+.steps :deep(section) {
   margin-bottom: 34px;
 }
 .steps section:last-of-type {

@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   ArrowRight,
   Github,
+  Images,
   Linkedin,
   MapPin,
   PanelsTopLeft,
@@ -12,7 +13,7 @@ import {
   Plus,
 } from "lucide-vue-next"
 import { profile, projects, services, projectEmail } from "@/utils/portfolio"
-import ProjectArt from "@/components/portfolio/ProjectArt.vue"
+import ProjectCover from "@/components/portfolio/ProjectCover.vue"
 
 definePageMeta({ layout: "portfolio" })
 usePortfolioSeo({
@@ -91,13 +92,22 @@ const questions = [
           v-for="item in projects"
           :key="item.slug"
           :to="'/proyectos/' + item.slug"
+          :aria-labelledby="'title-' + item.slug"
+          :aria-describedby="'summary-' + item.slug"
           class="work"
         >
-          <ProjectArt :slug="item.slug" />
+          <ProjectCover :accent="item.accent" :images="item.gallery" />
           <div class="work-info">
-            <p>{{ item.category }}</p>
-            <h3>{{ item.name }} <ArrowUpRight :size="23" /></h3>
-            <p>{{ item.summary }}</p>
+            <div class="work-meta">
+              <span>{{ item.category }}</span>
+              <span
+                ><Images :size="15" />{{ item.gallery.length }} imágenes</span
+              >
+            </div>
+            <h3 :id="'title-' + item.slug">
+              {{ item.name }} <ArrowUpRight :size="23" />
+            </h3>
+            <p :id="'summary-' + item.slug">{{ item.summary }}</p>
           </div>
         </NuxtLink>
       </div>
@@ -235,8 +245,8 @@ const questions = [
 }
 .works-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 2vw, 32px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px clamp(24px, 3vw, 44px);
 }
 .work {
   display: block;
@@ -245,11 +255,23 @@ const questions = [
 .work-info {
   margin-top: 23px;
 }
-.work-info p:first-child {
+.work-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
   font: 550 12px/1.4 var(--mono);
   letter-spacing: 0.075em;
   text-transform: uppercase;
   color: var(--muted);
+}
+.work-meta span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  letter-spacing: 0;
+  text-transform: none;
 }
 .work-info h3,
 .service h3 {
@@ -270,7 +292,7 @@ summary svg {
   flex: none;
   transition: transform 0.2s ease;
 }
-.work:hover svg {
+.work:hover h3 svg {
   transform: translate(2px, -3px);
 }
 .work-info p:last-child,
