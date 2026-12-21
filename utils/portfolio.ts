@@ -10,17 +10,60 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/alvarobravo/",
 }
 
+function view(
+  file: string,
+  width: number,
+  height: number,
+  alt: string,
+  caption: string,
+) {
+  return { src: "/proyectos/" + file, width, height, alt, caption }
+}
+
+export type ProjectImage = ReturnType<typeof view>
+
 export const projects = [
   {
     slug: "lavepresto",
     name: "LavePresto",
+    accent: "#c0dafa",
     category: "Sistema de gestión",
     title: "Software para una lavandería con varios locales",
     description:
       "Cómo desarrollo el sistema de gestión de LavePresto para registrar prendas, cobros y entregas entre sucursales de una lavandería.",
     summary:
-      "Pedidos, prendas y caja en un mismo sistema para una lavandería con varios locales.",
+      "El equipo registra cada prenda, consulta los abonos y sabe en qué local entregarla.",
     stack: ["Nuxt", "TypeScript", "Prisma", "PostgreSQL"],
+    gallery: [
+      view(
+        "lavepresto-erp.webp",
+        1280,
+        720,
+        "Panel de LavePresto con las órdenes, los ingresos y los cobros por sucursal",
+        "Resumen de una sucursal de demostración con datos de prueba.",
+      ),
+      view(
+        "catalogo.webp",
+        1280,
+        720,
+        "Catálogo de LavePresto con prendas agrupadas por categoría",
+        "Cada imagen ayuda al cliente a identificar la prenda que necesita lavar.",
+      ),
+      view(
+        "lavepresto-pc.webp",
+        1440,
+        810,
+        "Portada de la lavandería LavePresto con sus servicios y opciones de contacto",
+        "Sitio público de la lavandería en una pantalla de escritorio.",
+      ),
+      view(
+        "lavepresto-movil.webp",
+        440,
+        956,
+        "Vista móvil del sitio de LavePresto con acceso al catálogo de prendas",
+        "Consulta de servicios desde el teléfono.",
+      ),
+    ],
     challenge:
       "Una persona trae una funda de ropa y un edredón. La ropa se pesa, el edredón se cobra por unidad y cada parte puede quedar lista en una fecha distinta. El personal necesita saber qué recibió, dónde está y cuánto queda por cobrar.",
     role: "Trabajo en el sistema de gestión de LavePresto. Desarrollo las pantallas que usa el personal y la lógica que conecta las órdenes con los pagos y los locales.",
@@ -47,6 +90,7 @@ export const projects = [
   {
     slug: "control-de-calidad",
     name: "Santa Priscila",
+    accent: "#a5c9c8",
     category: "Aplicación Android",
     title: "Control de calidad en Android sin conexión",
     description:
@@ -54,9 +98,25 @@ export const projects = [
     summary:
       "Registro de controles de calidad en campo, incluso cuando el equipo se queda sin señal.",
     stack: ["Kotlin", "Jetpack Compose", "Room", "Retrofit"],
+    gallery: [
+      view(
+        "santa-planta.webp",
+        660,
+        1434,
+        "Recreación del menú de controles de calidad en Android con registros pendientes",
+        "Selección de controles en planta. Recreación con datos de prueba.",
+      ),
+      view(
+        "santa-envios.webp",
+        660,
+        1434,
+        "Recreación de la lista de inspecciones enviadas y pendientes de sincronización",
+        "Seguimiento de los envíos. Recreación con registros ficticios.",
+      ),
+    ],
     challenge:
       "Un control de calidad ocurre en un momento concreto. Si en ese momento se pierde la señal, esperar a que vuelva la red rompe el ritmo del equipo y obliga a anotar información por separado.",
-    role: "Como parte del equipo de Industrias Pesqueras Santa Priscila desarrollo aplicaciones Android y funcionalidades del ERP. Aquí explico el flujo general, sin mostrar registros ni pantallas internas.",
+    role: "Como parte del equipo de Industrias Pesqueras Santa Priscila desarrollo aplicaciones Android y funcionalidades del ERP. Las imágenes recrean el proceso con datos de prueba para proteger la información de la empresa.",
     steps: [
       [
         "Captura en campo",
@@ -78,8 +138,109 @@ export const projects = [
     service: "aplicaciones-android",
   },
   {
+    slug: "valmio",
+    name: "Valmio",
+    accent: "#bdd69f",
+    category: "Prototipos con IA",
+    title: "Un editor para probar una idea antes de programarla",
+    description:
+      "Así funciona Valmio, mi editor para diseñar interfaces con ayuda de IA, conectar pantallas y compartir un prototipo interactivo.",
+    summary:
+      "De una conversación a un prototipo que tu equipo puede recorrer y comentar.",
+    stack: ["Nuxt", "TypeScript", "Vue Flow", "Drizzle"],
+    gallery: [
+      view(
+        "valmio.webp",
+        1440,
+        810,
+        "Recreación de Valmio con tres pantallas conectadas de una billetera móvil ficticia",
+        "Prototipo de una transferencia con datos ficticios. Las flechas indican qué ocurre al tocar cada botón.",
+      ),
+      view(
+        "valmio-editor.webp",
+        1440,
+        810,
+        "Editor de Valmio con el campo Observaciones seleccionado y sus propiedades a la derecha",
+        "Edición del texto de un formulario en la demostración de Valmio.",
+      ),
+    ],
+    challenge:
+      "Un dibujo de la pantalla de pago deja preguntas abiertas. ¿Dónde se confirma el importe? ¿Qué ve la persona después de pulsar el botón? Quería poder probar esos pasos con el equipo antes de desarrollar la aplicación.",
+    role: "Desarrollé el editor visual de Valmio para convertir una descripción o una imagen de referencia en pantallas que se pueden editar, conectar y probar.",
+    steps: [
+      [
+        "Proponer una pantalla",
+        "El asistente prepara una propuesta a partir de una conversación. El editor comprueba que los componentes se puedan representar antes de añadirlos al lienzo.",
+      ],
+      [
+        "Enlazar acciones",
+        "Al seleccionar un botón se indica qué pantalla debe abrir. Así se puede recorrer una operación completa y corregir los pasos que falten.",
+      ],
+      [
+        "Compartir una prueba",
+        "Un enlace de solo lectura permite revisar el prototipo sin dar acceso al chat ni a las referencias privadas del proyecto.",
+      ],
+    ],
+    takeaway:
+      "Si estás validando una idea, cuéntame qué acción debería poder completar tu primer cliente. Podemos preparar un prototipo y probarlo con él antes de invertir en el desarrollo completo.",
+    url: "https://www.bril.dev/proyectos/valmio/",
+    link: "Ver Valmio en Briil",
+    service: "automatizacion-e-ia",
+  },
+  {
+    slug: "albion-rush",
+    name: "Albion Rush",
+    accent: "#e6c690",
+    category: "Comparador de mercados",
+    title: "Comparar precios y costos entre ciudades",
+    description:
+      "Cómo desarrollé Albion Rush para comparar precios de objetos en Albion Online y estimar el margen de cada ruta con impuestos y transporte.",
+    summary:
+      "Un comparador que reúne cotizaciones, impuestos y transporte para elegir una ruta en Albion Online.",
+    stack: ["Next.js", "React", "TypeScript", "Drizzle"],
+    gallery: [
+      view(
+        "albion-pc.webp",
+        1440,
+        810,
+        "Página de Albion Rush con objetos del juego y acceso al comparador de mercados",
+        "Vista de escritorio de la herramienta para jugadores de Albion Online.",
+      ),
+      view(
+        "albion-movil.webp",
+        440,
+        956,
+        "Portada de Albion Rush adaptada a una pantalla de teléfono",
+        "Acceso a las herramientas del mercado desde el móvil.",
+      ),
+    ],
+    challenge:
+      "Comprar un objeto en una ciudad y venderlo en otra puede parecer rentable hasta sumar el impuesto y el viaje. También importa saber si el precio se registró hace unos minutos o hace días.",
+    role: "Desarrollé la aplicación web de Albion Rush para que los jugadores puedan explorar precios de referencia y probar sus propios costos antes de mover el inventario.",
+    steps: [
+      [
+        "Comparar ofertas",
+        "La tabla reúne las órdenes de compra y de venta de cada objeto, las ciudades y la fecha de las cotizaciones.",
+      ],
+      [
+        "Conservar la selección",
+        "Al abrir una fila, el comparador recupera el objeto y las ciudades. Se puede cambiar el servidor o la calidad sin repetir la búsqueda.",
+      ],
+      [
+        "Revisar el margen",
+        "El jugador ajusta el impuesto y el costo de transporte para ver cuánto quedaría por unidad con esos precios de referencia.",
+      ],
+    ],
+    takeaway:
+      "Si comparas proveedores, podemos reunir los precios, la fecha de cada oferta y los gastos de entrega para que tu equipo vea el costo por unidad antes de comprar.",
+    url: "https://albionrush.com/es",
+    link: "Explorar Albion Rush",
+    service: "software-a-medida",
+  },
+  {
     slug: "buscamina-competitivo",
     name: "Buscamina Competitivo",
+    accent: "#ffa274",
     category: "Juego multijugador",
     title: "Un tablero compartido en tiempo real",
     description:
@@ -87,6 +248,22 @@ export const projects = [
     summary:
       "Partidas en línea con amigos, un tablero compartido y una clasificación semanal.",
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Redis"],
+    gallery: [
+      view(
+        "buscamina-pc.webp",
+        1440,
+        810,
+        "Inicio de Buscamina Competitivo con el tablero, una mina y el botón naranja para jugar",
+        "Acceso al juego multijugador desde el navegador de escritorio.",
+      ),
+      view(
+        "buscamina-movil.webp",
+        440,
+        956,
+        "Portada de Buscamina Competitivo en un teléfono",
+        "En el teléfono se puede crear una sala privada, unirse con un código o buscar una partida pública.",
+      ),
+    ],
     challenge:
       "Dos jugadores pueden marcar la misma mina casi al mismo tiempo. Si cada navegador se asignara el punto por separado, las puntuaciones dejarían de coincidir.",
     role: "Desarrollé Buscamina Competitivo como proyecto propio. Trabajé en las reglas del juego, la creación de salas y la actualización del tablero entre jugadores.",
@@ -108,6 +285,56 @@ export const projects = [
       "Este mismo problema aparece en un sistema de reservas cuando dos personas intentan ocupar el último cupo. La decisión debe tomarse una sola vez y comunicarse a todos los usuarios.",
     url: "https://buscaminacompetitivo.com/",
     link: "Jugar Buscamina Competitivo",
+    service: "software-a-medida",
+  },
+  {
+    slug: "sudoku-competitivo",
+    name: "Sudoku Competitivo",
+    accent: "#c6b6ed",
+    category: "Juego de lógica en línea",
+    title: "Un mismo sudoku para competir entre amigos",
+    description:
+      "Cómo desarrollé Sudoku Competitivo, un juego web con práctica individual, salas de dos a ocho jugadores y cuentas compartidas con Buscamina.",
+    summary:
+      "Partidas de dos a ocho personas, práctica individual y una cuenta compartida con Buscamina.",
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Firebase Auth"],
+    gallery: [
+      view(
+        "sudoku-inicio.jpg",
+        1280,
+        720,
+        "Menú de Sudoku Competitivo para jugar en público, crear una sala, unirse o practicar",
+        "El jugador puede crear una sala, aceptar una invitación o practicar a su ritmo.",
+      ),
+      view(
+        "sudoku-practica.jpg",
+        1280,
+        720,
+        "Tablero de práctica con cronómetro, casillas pendientes, notas y tienda de comodines",
+        "Partida individual de dificultad media con los controles y la tienda a la vista.",
+      ),
+    ],
+    challenge:
+      "Todos empiezan con las mismas pistas, pero cada jugador necesita su propio tablero. Si alguien pierde la conexión, debe poder volver a su asiento y recuperar el avance sin ver las respuestas de sus rivales.",
+    role: "Desarrollé el tablero de práctica, las salas multijugador y la integración con Firebase para que una misma cuenta sirva en Sudoku y Buscamina Competitivo.",
+    steps: [
+      [
+        "Entrar en una partida",
+        "El jugador puede practicar solo, buscar rivales de su nivel o compartir el código de una sala privada con sus amigos.",
+      ],
+      [
+        "Separar el avance de cada jugador",
+        "El servidor valida las jugadas, los puntos y los comodines. Las notas se quedan en el navegador y cada participante recibe su propio tablero.",
+      ],
+      [
+        "Volver a la sala",
+        "Al iniciar sesión, el jugador puede recuperar su lugar desde otro dispositivo. El acceso usa la cuenta que ya tiene en Buscamina.",
+      ],
+    ],
+    takeaway:
+      "Si ya tienes una aplicación y vas a lanzar otra, podemos estudiar cómo compartir el inicio de sesión y mantener separados los datos y permisos de cada producto.",
+    url: "https://sudoku-competitivo.vercel.app/",
+    link: "Jugar Sudoku Competitivo",
     service: "software-a-medida",
   },
 ]
@@ -195,7 +422,7 @@ export const services = [
     ],
     takeaway:
       "Envíame tres ejemplos de consultas frecuentes sin datos de clientes, las herramientas que utilizas y el volumen aproximado por mes. Podemos comparar el esfuerzo de integración con el trabajo manual actual.",
-    example: null,
+    example: "valmio",
   },
 ]
 

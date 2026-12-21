@@ -2,7 +2,7 @@
 import { ArrowUpRight } from "lucide-vue-next"
 import { profile, projects, services } from "@/utils/portfolio"
 import PortfolioDetail from "@/components/portfolio/Detail.vue"
-import ProjectArt from "@/components/portfolio/ProjectArt.vue"
+import ProjectCover from "@/components/portfolio/ProjectCover.vue"
 
 definePageMeta({ layout: "portfolio", key: (route) => route.path })
 const route = useRoute()
@@ -46,8 +46,14 @@ usePortfolioSeo({
     "
   >
     <template #aside>
-      <ProjectArt v-if="example" :slug="example.slug" />
-      <div v-else class="source">
+      <NuxtLink
+        v-if="example"
+        :to="'/proyectos/' + example.slug"
+        :aria-label="'Ver el proyecto ' + example.name"
+      >
+        <ProjectCover :accent="example.accent" :images="example.gallery" />
+      </NuxtLink>
+      <div v-if="service.slug === 'automatizacion-e-ia'" class="source">
         <h2>Fotos para un catálogo</h2>
         <p>
           Creé una herramienta que recibe el enlace de una imagen, la convierte

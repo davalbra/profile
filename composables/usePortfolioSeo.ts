@@ -1,13 +1,15 @@
-import { profile, services } from "@/utils/portfolio"
+import { profile, services, type ProjectImage } from "@/utils/portfolio"
 
-interface PublicPage {
+type PublicPage = {
   title: string
   description: string
   path: string
-  type: "ProfilePage" | "Service" | "CreativeWork"
   name: string
-  section?: "Proyectos" | "Servicios"
-}
+} & (
+  | { type: "ProfilePage"; section?: never }
+  | { type: "Service"; section: "Servicios" }
+  | { type: "CreativeWork"; section: "Proyectos"; images: ProjectImage[] }
+)
 
 const origin = profile.origin
 const author = { "@id": origin + "/#david-bravo" }
@@ -16,7 +18,11 @@ const area = ["Ecuador", "Latinoamérica"]
 
 export function usePortfolioSeo(page: PublicPage) {
   const url = origin + page.path
-  const image = origin + "/david-bravo.png"
+  const isProject = page.type === "CreativeWork"
+  const image = isProject ? url + "-social.jpg" : origin + "/david-bravo.png"
+  const imageAlt = isProject
+    ? page.name + " · " + page.images[0].alt
+    : "David Bravo, programador independiente en Guayaquil, Ecuador"
 
   useSeoMeta({
     title: page.title,
@@ -29,16 +35,15 @@ export function usePortfolioSeo(page: PublicPage) {
     ogLocale: "es_EC",
     ogUrl: url,
     ogImage: image,
-    ogImageAlt: "David Bravo, programador independiente en Guayaquil, Ecuador",
+    ogImageAlt: imageAlt,
     ogImageWidth: 1200,
     ogImageHeight: 630,
-    ogImageType: "image/png",
+    ogImageType: isProject ? "image/jpeg" : "image/png",
     twitterCard: "summary_large_image",
     twitterTitle: page.title,
     twitterDescription: page.description,
     twitterImage: image,
-    twitterImageAlt:
-      "David Bravo, programador independiente en Guayaquil, Ecuador",
+    twitterImageAlt: imageAlt,
   })
 
   const person = {
@@ -95,7 +100,17 @@ export function usePortfolioSeo(page: PublicPage) {
             url,
             ...(page.type === "Service"
               ? { provider: author, serviceType: page.name, areaServed: area }
-              : { author, inLanguage: "es" }),
+              : {
+                  author,
+                  inLanguage: "es",
+                  image: page.images.map(({ src, width, height, caption }) => ({
+                    "@type": "ImageObject",
+                    contentUrl: origin + src,
+                    width,
+                    height,
+                    caption,
+                  })),
+                }),
           },
           {
             ...breadcrumb,
@@ -124,21 +139,7 @@ export function usePortfolioSeo(page: PublicPage) {
 
   useHead({
     htmlAttrs: { lang: "es-EC" },
-    link: [
-      { rel: "canonical", href: url },
-      { rel: "icon", href: "/favicon.ico", sizes: "16x16 32x32 48x48 96x96" },
-      {
-        rel: "icon",
-        href: "/davalbra.svg",
-        type: "image/svg+xml",
-        sizes: "any",
-      },
-      {
-        rel: "apple-touch-icon",
-        href: "/apple-touch-icon.png",
-        sizes: "180x180",
-      },
-    ],
+    link: [{ rel: "canonical", href: url }],
     script: [
       {
         key: "portfolio-jsonld",

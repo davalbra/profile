@@ -2,7 +2,7 @@
 import { ArrowUpRight } from "lucide-vue-next"
 import { projects, services } from "@/utils/portfolio"
 import PortfolioDetail from "@/components/portfolio/Detail.vue"
-import ProjectArt from "@/components/portfolio/ProjectArt.vue"
+import ProjectGallery from "@/components/portfolio/ProjectGallery.vue"
 
 definePageMeta({ layout: "portfolio", key: (route) => route.path })
 const route = useRoute()
@@ -19,6 +19,7 @@ usePortfolioSeo({
   title: project.name + " · " + project.category + " | David Bravo",
   description: project.description,
   type: "CreativeWork",
+  images: project.gallery,
   section: "Proyectos",
 })
 </script>
@@ -28,7 +29,7 @@ usePortfolioSeo({
     section="Proyectos"
     :name="project.name"
     :title="project.title"
-    :intro="project.challenge"
+    :intro="project.summary"
     :steps="project.steps"
     :takeaway="project.takeaway"
     :related="{
@@ -37,31 +38,31 @@ usePortfolioSeo({
       href: '/servicios/' + service.slug,
     }"
   >
-    <div class="role">
-      <h2>Mi experiencia en el proyecto</h2>
-      <p>{{ project.role }}</p>
-    </div>
-    <template #aside>
-      <figure>
-        <ProjectArt :slug="project.slug" />
-        <figcaption>Ilustración del proyecto con datos de ejemplo.</figcaption>
-      </figure>
-      <ul class="stack" aria-label="Tecnologías">
-        <li v-for="tool in project.stack" :key="tool">{{ tool }}</li>
-      </ul>
+    <template #visit>
       <a :href="project.url" class="pf-text"
         >{{ project.link }} <ArrowUpRight :size="18"
       /></a>
+    </template>
+    <template #gallery>
+      <ProjectGallery :name="project.name" :images="project.gallery" />
+    </template>
+    <section>
+      <h2>El reto</h2>
+      <p>{{ project.challenge }}</p>
+    </section>
+    <section>
+      <h2>Mi experiencia en el proyecto</h2>
+      <p>{{ project.role }}</p>
+    </section>
+    <template #aside>
+      <ul class="stack" aria-label="Tecnologías">
+        <li v-for="tool in project.stack" :key="tool">{{ tool }}</li>
+      </ul>
     </template>
   </PortfolioDetail>
 </template>
 
 <style scoped>
-figcaption {
-  color: var(--muted);
-  font-size: 13px;
-  margin-top: 10px;
-}
 .stack {
   display: flex;
   gap: 8px;
@@ -74,6 +75,6 @@ figcaption {
   font: 14px/1.5 var(--mono);
 }
 .pf-text {
-  justify-self: start;
+  margin-top: 14px;
 }
 </style>

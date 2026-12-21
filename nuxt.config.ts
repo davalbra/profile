@@ -43,6 +43,30 @@ const pickEnv = (...keys: string[]) => {
 
 export default defineNuxtConfig({
   compatibilityDate: "2025-05-15",
+  app: {
+    head: {
+      link: [
+        { rel: "icon", href: "/favicon.ico", sizes: "16x16 32x32 48x48 96x96" },
+        {
+          rel: "icon",
+          type: "image/png",
+          sizes: "512x512",
+          href: "/davalbra-512.png",
+        },
+        {
+          rel: "icon",
+          type: "image/svg+xml",
+          sizes: "any",
+          href: "/davalbra.svg",
+        },
+        {
+          rel: "apple-touch-icon",
+          sizes: "180x180",
+          href: "/apple-touch-icon.png",
+        },
+      ],
+    },
+  },
   devtools: { enabled: process.env.NODE_ENV === "development" },
   sourcemap: {
     client: false,

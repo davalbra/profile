@@ -38,9 +38,8 @@ const paths = urls.map((url) => {
 })
 assert.equal(new Set(paths).size, paths.length)
 assert.ok(paths.includes("/"))
-for (const section of ["/servicios/", "/proyectos/"]) {
-  assert.ok(paths.filter((path) => path.startsWith(section)).length >= 3)
-}
+assert.ok(paths.filter((path) => path.startsWith("/servicios/")).length >= 3)
+assert.ok(paths.filter((path) => path.startsWith("/proyectos/")).length >= 6)
 
 const robots = await (await read("/robots.txt")).text()
 assert.match(robots, /^User-agent: \*\s+Allow: \/$/m)
@@ -48,6 +47,23 @@ assert.ok(robots.includes("Sitemap: " + origin + "/sitemap.xml"))
 const titles = new Set()
 const descriptions = new Set()
 const pages = new Map()
+const galleryFiles = new Set()
+const covers = []
+
+async function checkPhoto(path, width, height) {
+  const response = await read(path)
+  const meta = await sharp(Buffer.from(await response.arrayBuffer())).metadata()
+  const format = path.endsWith(".jpg") ? "jpeg" : path.split(".").pop()
+  assert.equal(
+    response.headers.get("content-type")?.split(";")[0],
+    "image/" + format,
+  )
+  assert.deepEqual(
+    [meta.width, meta.height, meta.format],
+    [width, height, format],
+    path,
+  )
+}
 
 for (const path of paths) {
   const response = await read(path)
@@ -55,14 +71,37 @@ for (const path of paths) {
   const html = await response.text()
   pages.set(path, html)
   const url = origin + path
+  for (const icon of [
+    "/favicon.ico",
+    "/davalbra-512.png",
+    "/davalbra.svg",
+    "/apple-touch-icon.png",
+  ]) {
+    assert.ok(
+      html
+        .match(/<link\b[^>]*rel="(?:apple-touch-)?icon"[^>]*>/g)
+        ?.some((link) => link.includes('href="' + icon + '"')),
+      path + " sin " + icon,
+    )
+  }
   assert.match(html, /<html\s+[^>]*lang="es-EC"/)
   assert.doesNotMatch(html, /<meta[^>]+name="robots"[^>]+noindex/i)
   assert.equal(only(html, /<link rel="canonical" href="([^"]+)"/g), url)
   assert.equal(only(html, /<meta property="og:url" content="([^"]+)"/g), url)
+  const project = path.startsWith("/proyectos/")
+  const card = project ? path + "-social.jpg" : "/david-bravo.png"
   assert.equal(
     only(html, /<meta property="og:image" content="([^"]+)"/g),
-    origin + "/david-bravo.png",
+    origin + card,
   )
+  assert.equal(
+    only(html, /<meta name="twitter:image" content="([^"]+)"/g),
+    origin + card,
+  )
+  assert.ok(
+    only(html, /<meta property="og:image:alt" content="([^"]+)"/g).trim(),
+  )
+  if (project) await checkPhoto(card, 1200, 630)
   assert.ok(only(html, /<h1\b[^>]*>([\s\S]*?)<\/h1>/g).trim())
   const title = only(html, /<title>([^<]+)<\/title>/g)
   const description = only(html, /<meta name="description" content="([^"]+)"/g)
@@ -93,15 +132,44 @@ for (const path of paths) {
     assert.equal(page.mainEntity["@id"], entity["@id"])
     assert.equal(entity[service ? "provider" : "author"]["@id"], person["@id"])
     assert.equal(find("BreadcrumbList").itemListElement.at(-1).item, url)
+    if (project) {
+      const figures = [...html.matchAll(/<figure\b[^>]*>([\s\S]*?)<\/figure>/g)]
+      assert.ok(figures.length >= 2, path)
+      assert.equal(entity.image.length, figures.length)
+      for (const [index, [, figure]] of figures.entries()) {
+        const src = only(figure, /<img\b[^>]*\bsrc="([^"]+)"/g)
+        assert.match(src, /^\/proyectos\/[a-z0-9-]+\.(?:webp|jpg)$/)
+        assert.equal(only(figure, /<a\b[^>]*\bhref="([^"]+)"/g), src)
+        assert.ok(only(figure, /<img\b[^>]*\balt="([^"]+)"/g).trim())
+        const image = entity.image[index]
+        assert.equal(image["@type"], "ImageObject")
+        assert.equal(image.contentUrl, origin + src)
+        assert.ok(image.caption.trim() && figure.includes(image.caption))
+        assert.equal(
+          Number(only(figure, /<img\b[^>]*\bwidth="(\d+)"/g)),
+          image.width,
+        )
+        assert.equal(
+          Number(only(figure, /<img\b[^>]*\bheight="(\d+)"/g)),
+          image.height,
+        )
+        await checkPhoto(src, image.width, image.height)
+        galleryFiles.add(src)
+        if (index === 0) covers.push(src)
+      }
+    }
   }
 }
 assert.equal(titles.size, paths.length)
 assert.equal(descriptions.size, paths.length)
+for (const src of covers)
+  assert.ok(pages.get("/").includes('src="' + src + '"'), src)
 for (const [path, html] of pages) {
   if (path !== "/")
     assert.ok(pages.get("/").includes('href="' + path + '"'), path)
   for (const [, href] of html.matchAll(/<a\b[^>]*\bhref="([/#][^"]*)"/g)) {
     const target = new URL(href, origin + path)
+    if (galleryFiles.has(target.pathname)) continue
     assert.ok(pages.has(target.pathname), "Enlace fuera del sitemap " + href)
     if (target.hash)
       assert.ok(
@@ -113,19 +181,30 @@ for (const [path, html] of pages) {
   }
 }
 
-const image = await read("/david-bravo.png")
-const metadata = await sharp(Buffer.from(await image.arrayBuffer())).metadata()
-assert.deepEqual(
-  [metadata.format, metadata.width, metadata.height],
-  ["png", 1200, 630],
-)
-for (const path of [
-  "/estudio.svg",
-  "/davalbra.svg",
-  "/favicon.ico",
-  "/apple-touch-icon.png",
-]) {
+await checkPhoto("/david-bravo.png", 1200, 630)
+for (const path of ["/estudio.svg", "/davalbra.svg"]) {
   assert.match((await read(path)).headers.get("content-type"), /^image\//)
+}
+const favicon = await read("/favicon.ico")
+assert.match(favicon.headers.get("content-type"), /^image\//)
+const ico = Buffer.from(await favicon.arrayBuffer())
+assert.equal(ico.readUInt16LE(2), 1)
+assert.equal(ico.readUInt16LE(4), 4)
+for (const [index, size] of [16, 32, 48, 96].entries()) {
+  const entry = 6 + 16 * index
+  const start = ico.readUInt32LE(entry + 12)
+  const end = start + ico.readUInt32LE(entry + 8)
+  const frame = await sharp(ico.subarray(start, end)).metadata()
+  assert.deepEqual([frame.width, frame.height], [size, size])
+}
+for (const [path, size] of [
+  ["/apple-touch-icon.png", 180],
+  ["/davalbra-512.png", 512],
+]) {
+  const icon = await sharp(
+    Buffer.from(await (await read(path)).arrayBuffer()),
+  ).metadata()
+  assert.deepEqual([icon.format, icon.width, icon.height], ["png", size, size])
 }
 for (const path of ["/proyectos/no-existe", "/servicios/no-existe"])
   await read(path, [404])
@@ -141,5 +220,7 @@ for (const path of [
 console.log(
   "Portafolio verificado en localhost con " +
     paths.length +
-    " páginas públicas.",
+    " páginas públicas y " +
+    galleryFiles.size +
+    " imágenes de proyectos.",
 )
