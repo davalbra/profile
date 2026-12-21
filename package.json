@@ -15,6 +15,7 @@
     "generate": "prisma generate && nuxt generate",
     "preview": "nuxt preview",
     "lint": "eslint .",
+    "test:portfolio": "node scripts/test-portfolio.mjs",
     "typecheck": "prisma generate && node scripts/run-clean-npm-config-env.mjs nuxi typecheck",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
@@ -27,6 +28,8 @@
     "security:audit": "pnpm audit --audit-level moderate"
   },
   "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "5.3.2",
+    "@fontsource-variable/dm-sans": "5.3.1",
     "@internationalized/date": "^3.12.1",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "@nuxt/content": "^3.13.0",

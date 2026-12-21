@@ -1,0 +1,209 @@
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/bricolage-grotesque";
+
+.portfolio {
+  --paper: #f9f8f3;
+  --ink: #1e1f1b;
+  --muted: #565953;
+  --line: #20201830;
+  --hot: #fa5424;
+  --display: "Bricolage Grotesque Variable", Arial, sans-serif;
+  --body: "DM Sans Variable", Arial, sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font: 450 16px/1.5 var(--body);
+  letter-spacing: -0.015em;
+  -webkit-font-smoothing: antialiased;
+}
+.portfolio-dark {
+  --paper: #191b1a;
+  --ink: #f9f6e9;
+  --muted: #bdbeb7;
+  --line: #f9f6e93a;
+  --hot: #ff7247;
+  color-scheme: dark;
+}
+.portfolio ::selection {
+  background: #ffd080;
+  color: #1d201a;
+}
+.portfolio :is(a, button, summary):focus-visible {
+  outline: 3px solid var(--hot);
+  outline-offset: 5px;
+}
+.portfolio :is(button, summary) {
+  cursor: pointer;
+}
+.portfolio :is(a, button, summary) {
+  touch-action: manipulation;
+}
+.portfolio :is(main, footer) :is(h1, h2, h3) {
+  font-family: var(--display);
+  font-weight: 730;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+.portfolio :is(main, footer) h2 {
+  font-size: clamp(36px, 4.15vw, 60px);
+}
+.portfolio main h3 {
+  font-size: clamp(24px, 2.25vw, 32px);
+}
+.portfolio .pf-wrap {
+  width: min(87%, 1240px);
+  margin-inline: auto;
+}
+.portfolio .pf-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.portfolio .pf-kicker {
+  font: 600 13px/1.45 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.095em;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pf-kicker::before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: var(--hot);
+}
+.pf-button,
+.pf-icon,
+.pf-text {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 630;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.pf-button {
+  border-radius: 999px;
+  min-height: 54px;
+  padding: 0 25px;
+  background: var(--ink);
+  color: var(--paper);
+  gap: 16px;
+}
+.pf-button:hover {
+  background: var(--hot);
+  color: #171913;
+}
+.pf-button.pf-small {
+  min-height: 44px;
+  font-size: 15px;
+  padding: 0 20px;
+  gap: 10px;
+}
+.pf-icon {
+  width: 44px;
+  border-radius: 50%;
+  flex: none;
+}
+.pf-icon:hover {
+  background: var(--line);
+}
+.pf-text {
+  border-bottom: 1px solid currentColor;
+  padding: 5px 0;
+  min-height: unset;
+}
+.pf-text:hover {
+  border-color: var(--hot);
+}
+.portfolio :is(.pf-button, .pf-text, .pf-email) svg {
+  transition: transform 0.2s;
+}
+.portfolio :is(.pf-button, .pf-text, .pf-email):hover svg {
+  transform: translate(2px, -2px);
+}
+.pf-section {
+  padding: clamp(56px, 7vw, 92px) 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 8px;
+}
+.pf-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+.pf-section-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.pf-section-title::before {
+  content: "";
+  width: 0.68em;
+  height: 0.68em;
+  flex: none;
+  background: var(--hot);
+  clip-path: polygon(
+    41% 0,
+    59% 0,
+    59% 28%,
+    79% 8%,
+    92% 21%,
+    72% 41%,
+    100% 41%,
+    100% 59%,
+    72% 59%,
+    92% 79%,
+    79% 92%,
+    59% 72%,
+    59% 100%,
+    41% 100%,
+    41% 72%,
+    21% 92%,
+    8% 79%,
+    28% 59%,
+    0 59%,
+    0 41%,
+    28% 41%,
+    8% 21%,
+    21% 8%,
+    41% 28%
+  );
+}
+@media (max-width: 760px) {
+  .portfolio .pf-wrap {
+    width: calc(100% - 40px);
+  }
+  .portfolio .pf-kicker {
+    font-size: 11px;
+  }
+  .pf-heading {
+    margin-bottom: 26px;
+  }
+  .pf-section-title {
+    gap: 10px;
+  }
+  .pf-button {
+    font-size: 15px;
+    min-height: 50px;
+    padding: 0 20px;
+    gap: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio *,
+  .portfolio *::before,
+  .portfolio *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

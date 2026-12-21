@@ -52,6 +52,12 @@ export default defineNuxtConfig({
     appManifest: false,
   },
   css: ["@/assets/css/tailwind.css"],
+  routeRules: {
+    "/dashboard": { headers: { "X-Robots-Tag": "noindex, nofollow" } },
+    "/dashboard/**": { headers: { "X-Robots-Tag": "noindex, nofollow" } },
+    "/api/**": { headers: { "X-Robots-Tag": "noindex, nofollow" } },
+    "/storage-test": { headers: { "X-Robots-Tag": "noindex, nofollow" } },
+  },
   vite: {
     plugins: [tailwindcss()],
     server: {
