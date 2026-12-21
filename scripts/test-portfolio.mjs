@@ -55,6 +55,19 @@ for (const path of paths) {
   const html = await response.text()
   pages.set(path, html)
   const url = origin + path
+  for (const icon of [
+    "/favicon.ico",
+    "/davalbra-512.png",
+    "/davalbra.svg",
+    "/apple-touch-icon.png",
+  ]) {
+    assert.ok(
+      html
+        .match(/<link\b[^>]*rel="(?:apple-touch-)?icon"[^>]*>/g)
+        ?.some((link) => link.includes('href="' + icon + '"')),
+      path + " sin " + icon,
+    )
+  }
   assert.match(html, /<html\s+[^>]*lang="es-EC"/)
   assert.doesNotMatch(html, /<meta[^>]+name="robots"[^>]+noindex/i)
   assert.equal(only(html, /<link rel="canonical" href="([^"]+)"/g), url)
@@ -119,13 +132,29 @@ assert.deepEqual(
   [metadata.format, metadata.width, metadata.height],
   ["png", 1200, 630],
 )
-for (const path of [
-  "/estudio.svg",
-  "/davalbra.svg",
-  "/favicon.ico",
-  "/apple-touch-icon.png",
-]) {
+for (const path of ["/estudio.svg", "/davalbra.svg"]) {
   assert.match((await read(path)).headers.get("content-type"), /^image\//)
+}
+const favicon = await read("/favicon.ico")
+assert.match(favicon.headers.get("content-type"), /^image\//)
+const ico = Buffer.from(await favicon.arrayBuffer())
+assert.equal(ico.readUInt16LE(2), 1)
+assert.equal(ico.readUInt16LE(4), 4)
+for (const [index, size] of [16, 32, 48, 96].entries()) {
+  const entry = 6 + 16 * index
+  const start = ico.readUInt32LE(entry + 12)
+  const end = start + ico.readUInt32LE(entry + 8)
+  const frame = await sharp(ico.subarray(start, end)).metadata()
+  assert.deepEqual([frame.width, frame.height], [size, size])
+}
+for (const [path, size] of [
+  ["/apple-touch-icon.png", 180],
+  ["/davalbra-512.png", 512],
+]) {
+  const icon = await sharp(
+    Buffer.from(await (await read(path)).arrayBuffer()),
+  ).metadata()
+  assert.deepEqual([icon.format, icon.width, icon.height], ["png", size, size])
 }
 for (const path of ["/proyectos/no-existe", "/servicios/no-existe"])
   await read(path, [404])

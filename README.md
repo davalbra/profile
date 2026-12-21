@@ -24,6 +24,7 @@ pnpm lint
 
 ## Contenido y visibilidad en buscadores
 
+- El monograma de la cabecera y del navegador está en `public/davalbra.svg`. Después de editarlo, ejecuta `node scripts/generate-icons.mjs` para regenerar el favicon y los PNG de Apple y Vercel. El avatar del proyecto `profile` se gestiona por separado en Vercel.
 - Edita el perfil, el correo, las fichas de los servicios y los proyectos en `utils/portfolio.ts`. Revisa también la descripción visible en `pages/index.vue`. Las ilustraciones usan datos ficticios.
 - Al crear una ficha, añade su URL a `public/sitemap.xml` y enlázala desde la portada. La prueba local compara el mapa, los enlaces, los títulos, las URLs canónicas, las imágenes sociales y los datos estructurados que genera `composables/usePortfolioSeo.ts`.
 - Después de publicar, comprueba en Search Console que la URL canónica elegida sea la de `www.davalbra.cloud`. Envía [el sitemap](https://www.davalbra.cloud/sitemap.xml) e inspecciona al menos una página por sección. Compara periodos de 28 días y separa las búsquedas por nombre de las consultas sobre servicios. Revisa qué páginas atraen consultas de negocio y desde qué países.

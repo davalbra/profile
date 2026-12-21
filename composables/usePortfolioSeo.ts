@@ -124,21 +124,7 @@ export function usePortfolioSeo(page: PublicPage) {
 
   useHead({
     htmlAttrs: { lang: "es-EC" },
-    link: [
-      { rel: "canonical", href: url },
-      { rel: "icon", href: "/favicon.ico", sizes: "16x16 32x32 48x48 96x96" },
-      {
-        rel: "icon",
-        href: "/davalbra.svg",
-        type: "image/svg+xml",
-        sizes: "any",
-      },
-      {
-        rel: "apple-touch-icon",
-        href: "/apple-touch-icon.png",
-        sizes: "180x180",
-      },
-    ],
+    link: [{ rel: "canonical", href: url }],
     script: [
       {
         key: "portfolio-jsonld",
